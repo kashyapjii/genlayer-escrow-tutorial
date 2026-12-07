@@ -8,7 +8,7 @@ h3{font-size:1.15rem}
 a{color:var(--acc)} a:hover{color:var(--acc2)}
 code{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.88em;background:#1d2230;padding:.12em .38em;border-radius:5px}
 pre{background:#11141c!important;border:1px solid var(--line);border-radius:10px;padding:14px 16px;overflow-x:auto;line-height:1.5}
-pre code{background:none;padding:0;font-size:.85em}
+pre code{background:none;padding:0;font-size:.85em;white-space:pre-wrap;word-break:break-word}
 blockquote{margin:1rem 0;padding:.4rem 1rem;border-left:3px solid var(--acc);background:var(--card);border-radius:0 8px 8px 0;color:var(--muted)}
 table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.93em;display:block;overflow-x:auto}
 th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}

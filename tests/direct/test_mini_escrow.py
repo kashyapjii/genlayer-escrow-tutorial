@@ -7,6 +7,9 @@ CONTRACT = "contracts/mini_escrow.py"
 REWARD = 2 * 10**18  # 2 GEN in wei
 CRITERIA = ["Explains how to install the tool", "Shows a usage example", "States the license"]
 URL = "https://example.com/readme"
+# Pin the GenVM release the direct runner downloads. Without it, gltest picks the newest
+# GitHub release, which may be a pre-release without the runner this contract pins.
+SDK = "v0.2.16"
 
 
 def hex_of(a):
@@ -17,7 +20,7 @@ def hex_of(a):
 
 
 def posted(vm, deploy, client):
-    c = deploy(CONTRACT)
+    c = deploy(CONTRACT, sdk_version=SDK)
     vm.sender = client
     vm.value = REWARD
     c.post_job("Write a README for mycli", CRITERIA)
@@ -40,7 +43,7 @@ def test_post_job_locks_reward(direct_vm, direct_deploy, direct_alice):
 
 
 def test_post_job_needs_value(direct_vm, direct_deploy, direct_alice):
-    c = direct_deploy(CONTRACT)
+    c = direct_deploy(CONTRACT, sdk_version=SDK)
     direct_vm.sender = direct_alice
     with direct_vm.expect_revert("Send GEN as the reward"):
         c.post_job("t", CRITERIA)

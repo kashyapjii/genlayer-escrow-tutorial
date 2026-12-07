@@ -12,7 +12,7 @@ pandoc /tmp/tutorial.md -f gfm -t html5 --standalone --toc --toc-depth=2 \
 python3 - <<'PY'
 import re
 p = "docs/index.html"; s = open(p).read()
-s = re.sub(r'<h1 id="build-an-ai-judged-escrow[^"]*">.*?</h1>\n', '', s, count=1)
+s = re.sub(r'<h1 id="build-an-ai-judged-escrow[^"]*">.*?</h1>\s*', '', s, count=1, flags=re.S)
 s = s.replace("<head>", '<head>\n  <meta name="description" content="Step-by-step GenLayer tutorial: write, test (direct mode), and deploy an Intelligent Contract that pays only when validators agree an LLM judged the work as done.">', 1)
 open(p, "w").write(s)
 PY

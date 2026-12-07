@@ -128,8 +128,6 @@ next</a></li>
 </ul></li>
 </ul>
 </nav>
-<h1 id="build-an-ai-judged-escrow-on-genlayer-in-30-minutes">Build an
-AI-judged escrow on GenLayer in 30 minutes</h1>
 <p><strong>Level:</strong> beginner to GenLayer (you know some Python) ·
 <strong>Time:</strong> ~30 min · <strong>Cost:</strong> free (Studio
 network)</p>
@@ -352,6 +350,14 @@ class="sourceCode python"><code class="sourceCode python"><span id="cb9-1"><a hr
 <span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>    c.submit(<span class="st">&quot;https://example.com/readme&quot;</span>)</span>
 <span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>    judge_says(direct_vm, [<span class="va">True</span>, <span class="va">False</span>, <span class="va">True</span>])            <span class="co"># this validator: fail</span></span>
 <span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">assert</span> direct_vm.run_validator() <span class="kw">is</span> <span class="va">False</span>             <span class="co"># → leader&#39;s result rejected</span></span></code></pre></div>
+<blockquote>
+<p><strong>Gotcha:</strong> deploy with
+<code>direct_deploy(CONTRACT, sdk_version="v0.2.16")</code>. Without a
+version, the direct runner downloads the <em>newest</em> GenVM GitHub
+release, and when that is a pre-release without the runner your
+contract's <code>Depends</code> hash pins, every test fails at deploy
+with an HTTP 404.</p>
+</blockquote>
 <p>Run everything, plus the linter that catches GenVM-specific mistakes
 (wrong storage types, storage access inside non-deterministic code,
 …):</p>

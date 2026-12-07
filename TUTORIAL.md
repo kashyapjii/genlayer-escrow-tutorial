@@ -208,6 +208,10 @@ def test_validator_rejects_a_different_verdict(direct_vm, direct_deploy, direct_
     assert direct_vm.run_validator() is False             # → leader's result rejected
 ```
 
+> **Gotcha:** deploy with `direct_deploy(CONTRACT, sdk_version="v0.2.16")`. Without a version, the
+> direct runner downloads the *newest* GenVM GitHub release, and when that is a pre-release without the
+> runner your contract's `Depends` hash pins, every test fails at deploy with an HTTP 404.
+
 Run everything, plus the linter that catches GenVM-specific mistakes (wrong storage types,
 storage access inside non-deterministic code, …):
 
